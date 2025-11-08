@@ -1,0 +1,60 @@
+{
+	"info": {
+		"_postman_id": "bef89626-c506-4cc3-83a6-f70edb81dc98",
+		"name": "EZLabs - Contact API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "36725381"
+	},
+	"item": [
+		{
+			"name": "Contact - Api",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status code is 2xx', function () {pm.expect(pm.response.code).to.be.within(200, 299);});",
+							"pm.test('Response is JSON', function () {pm.response.to.have.header('Content-Type'); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');});",
+							"pm.test('Response has success or message', function () {var json; try {json = pm.response.json();} catch (e) {pm.expect.fail('Response is not valid JSON');} pm.expect(json).to.be.an('object'); pm.expect(json).to.have.any.keys('success','message');});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Prakhar Yadav\",\r\n  \"email\": \"yadavprakhar51@gmail.com\",\r\n  \"subject\": \"Portfolio Inquiry\",\r\n  \"message\": \"Hi team, this is a test message from Postman!\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://vernanbackend.ezlab.in/api/contact-us",
+					"protocol": "https",
+					"host": [
+						"vernanbackend",
+						"ezlab",
+						"in"
+					],
+					"path": [
+						"api",
+						"contact-us"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
